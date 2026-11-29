@@ -1,0 +1,64 @@
+name: Update GitHub Stats
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-stats-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Generate GitHub Stats card
+        uses: stats-organization/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1.2.0
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&theme=react&show_icons=true
+          path: profile/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate Top Languages card
+        uses: stats-organization/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1.2.0
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&theme=react&show_icons=true&layout=compact&langs_count=6
+          path: profile/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate generated cards
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          for path in (Path("profile/stats.svg"), Path("profile/top-langs.svg")):
+              root = ET.parse(path).getroot()
+              if root.tag != "{http://www.w3.org/2000/svg}svg":
+                  raise SystemExit(f"{path} is not an SVG")
+              text = " ".join(root.itertext())
+              if not text.strip() or "something went wrong" in text.casefold():
+                  raise SystemExit(f"{path} contains an error or no content")
+              print(f"Validated {path}")
+          PY
+
+      - name: Commit updated cards
+        run: |
+          git add -- profile/stats.svg profile/top-langs.svg
+          if git diff --cached --quiet -- profile/stats.svg profile/top-langs.svg; then
+            echo "GitHub Stats cards have not changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update GitHub Stats cards"
+          git push
