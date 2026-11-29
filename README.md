@@ -11,15 +11,19 @@ Frontend Engineer focused on building **modern, scalable, and maintainable web a
 
 ## ⭐ Featured Project
 
-### 🎬 Movie Explorer — Vue 3 + TypeScript
-A production-style frontend project that demonstrates:
+### 🎬 Movie Explorer — Next.js + React + TypeScript
 
-- Discovering movies and TV shows via public APIs
-- Typed components and predictable state management
-- Scalable folder structure and responsive UX
-- Maintainable architecture for long-term growth
+A movie discovery app powered by TMDB, featuring a server-rendered catalog and an AI-assisted discovery demo.
 
-🔗 **Repository:** https://github.com/LuismGil/movie-explorer
+- **Movie discovery:** Browse popular and trending movies, search by title, and explore cast, trailers, and recommendations.
+- **Watchlist:** Save movies locally in the browser using React Context and `localStorage`.
+- **AI-assisted search:** Gemini planning, an independent MCP server, and deterministic search and quality checks with validated streaming responses.
+- **Architecture and security:** Next.js App Router, Server Components, an optimized catalog shell, and server-side API credentials.
+- **Quality and delivery:** Tailwind CSS, Vitest, React Testing Library, axe-core, Lighthouse CI, GitHub Actions, and Docker.
+
+The AI demo is subject to regional restrictions, adult self-declaration, and shared usage limits.
+
+🔗 [Live demo](https://movie-explorer-luis.vercel.app) · [Repository](https://github.com/LuismGil/movie-explorer) · [Architecture](https://github.com/LuismGil/movie-explorer/blob/main/ARCHITECTURE.md)
 
 ---
 
